@@ -14,7 +14,7 @@
 	imgN((name+"/deceleration.pdf", name+"/torque.pdf", name+"/errors.pdf", name+"/current_0_to_2_A.pdf", name+"/duty_cycle.pdf", name+"/pid_gains.pdf", name+"/rotation_speed.pdf"), ("(a) 減速度","(b) トルク","(c) 誤差","(d) 回生電流","(e) デューティー比","(f) PIDゲイン", "(g) 回転速度"), cap:cap, lab:lab, w:width, h:height)
 }
 
-#title(date:datetime(year:2026,month:11,day:25))
+#title(date:datetime(year:2026,month:11,day:25), id:"電23-153", name:"細川 智")
 
 = はじめに
 前回は昇降圧コンバータを用いて実機による学習を行った。今回も実機による学習を行った。また、推定トルクと減速度で差が見られたため、負荷を接続しない状態での無負荷特性とEDLCを接続して充電特性を測定し、回転数と電流によるトルク推定式の係数の再調整を行った。
@@ -85,7 +85,7 @@ $
 	[Index], [Value],
 	table.hline(),
 	$T_"C"$, [0.624 Nm],
-	$K_1$, [0.0025 Nm/(rpm/s)],
+	$K_1$, [0.0025 Nm/(rad/s)],
 	$K_"c"$, [0.623 Nm / A],
 	table.hline(),
 ), cap:"回転数と電流によるトルク推定式の係数", lab:<tbl:coefficient>)
