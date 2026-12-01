@@ -107,29 +107,33 @@
 // - h: 画像の高さ
 // - bib: 参考文献
 // - place: 画像の配置 
-#let imgN(imgs, caps, cap:none, lab:none, w:auto, h:auto, bib:none, place:none) = {
+// - cols: 1行あたりの画像数
+#let imgN(imgs, caps, cap:none, lab:none, w:auto, h:auto, bib:none, place:none, cols:2) = {
 	set align(center)
-	let captioon = []
+	let caption = []
 	if (cap != none){
-		captioon = [#std.h(0.5em)#cap]
+		caption = [#std.h(0.5em)#cap]
 	}
-	let ary = array(())
-	for i in range(imgs.len()) {
-		if (i == imgs.len() -1 and calc.odd(imgs.len())){
-			ary.push(grid.cell(colspan:2, grid(image(imgs.at(i), width: w), v(0.3em), caps.at(i), v(0.5em))))
+	let rows = array(())
+	for row_index in range(calc.ceil(imgs.len() / cols)) {
+		let start = row_index * cols
+		let row = array(())
+		for i in range(start, calc.min(start + cols, imgs.len())) {
+			row.push(grid(image(imgs.at(i), width: w), v(0.3em), caps.at(i), v(0.5em)))
 		}
-		else {
-			ary.push(grid(image(imgs.at(i), width: w), v(0.3em), caps.at(i), v(0.5em)))
-		}
+		rows.push(align(center)[#grid(
+			columns: row.len(),
+			row-gutter: 5mm,
+			column-gutter: 5mm,
+			..row,
+			align: center+horizon,
+		)])
 	}
 		v(1em)
 		[
 			#figure(
-				grid(columns: 2, row-gutter: 5mm, column-gutter: 5mm,
-					..ary.map((i) => i).flatten(),
-					align: center+horizon,
-				),
-				caption: captioon,
+				rows.join(),
+				caption: caption,
 				supplement: [],
 				numbering: "1",
 				kind: "image",
@@ -155,14 +159,14 @@
 // 	- bib: 参考文献
 //  - place: 表の配置
 #let tab(body, cap:none, lab:none, bib:none, place:none) = {
-	let captioon = []
+	let caption = []
 	if (cap != none){
-		captioon = [#std.h(0.5em)#cap]
+		caption = [#std.h(0.5em)#cap]
 	}
 	v(1em)
 	[#figure(
 		body,
-		caption: captioon,
+		caption: caption,
 		supplement: [],
 		numbering: "1",
 		kind: "table",
