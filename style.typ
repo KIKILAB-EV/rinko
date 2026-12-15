@@ -107,29 +107,33 @@
 // - h: 画像の高さ
 // - bib: 参考文献
 // - place: 画像の配置 
-#let imgN(imgs, caps, cap:none, lab:none, w:auto, h:auto, bib:none, place:none) = {
+// - cols: 1行あたりの画像数
+#let imgN(imgs, caps, cap:none, lab:none, w:auto, h:auto, bib:none, place:none, cols:2) = {
 	set align(center)
-	let captioon = []
+	let caption = []
 	if (cap != none){
-		captioon = [#std.h(0.5em)#cap]
+		caption = [#std.h(0.5em)#cap]
 	}
-	let ary = array(())
-	for i in range(imgs.len()) {
-		if (i == imgs.len() -1 and calc.odd(imgs.len())){
-			ary.push(grid.cell(colspan:2, grid(image(imgs.at(i), width: w), v(0.3em), caps.at(i), v(0.5em))))
+	let rows = array(())
+	for row_index in range(calc.ceil(imgs.len() / cols)) {
+		let start = row_index * cols
+		let row = array(())
+		for i in range(start, calc.min(start + cols, imgs.len())) {
+			row.push(grid(image(imgs.at(i), width: w), v(0.3em), caps.at(i), v(0.5em)))
 		}
-		else {
-			ary.push(grid(image(imgs.at(i), width: w), v(0.3em), caps.at(i), v(0.5em)))
-		}
+		rows.push(align(center)[#grid(
+			columns: row.len(),
+			row-gutter: 5mm,
+			column-gutter: 5mm,
+			..row,
+			align: center+horizon,
+		)])
 	}
 		v(1em)
 		[
 			#figure(
-				grid(columns: 2, row-gutter: 5mm, column-gutter: 5mm,
-					..ary.map((i) => i).flatten(),
-					align: center+horizon,
-				),
-				caption: captioon,
+				rows.join(),
+				caption: caption,
 				supplement: [],
 				numbering: "1",
 				kind: "image",
@@ -266,10 +270,14 @@
 
 	set page(paper:"a4", numbering: "1", margin: (top:30mm,bottom:35mm,x:30mm))
 
-	set heading(numbering: "1.1.1.")
-	show heading: it => {
+	set heading(numbering: "1.")
+	show heading.where(level: 1): it => {
 		heading_font(it)
 		v(0.5em)
+	}
+	show heading.where(level: 2): it => {
+		h(-1em)
+		heading_font(it.body)
 	}
 
 	set math.equation(supplement: [], numbering: "(1)")
@@ -277,10 +285,6 @@
 	set par(justify: true, first-line-indent: (amount: 1.0em, all: true), leading: leading, spacing: leading)
 	body
 
-	set heading(level: 1, numbering: none)
-	show heading: it => {
-		heading_font(it)
-	}
 
 	if bibliography-file != none {
 		show bibliography: set text(12pt)
