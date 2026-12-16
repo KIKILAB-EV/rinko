@@ -1,0 +1,7 @@
+condition,method,n_trials,rmse_500,rmse_500_sd,response_90_ms,response_90_sd,settling_ms,settling_sd,settled_trials,duty_rms_pp,duty_rms_sd,sd_type
+1.0 → 1.2,Fixed PI,3,0.039,0.005,12.3,0.6,,,0,0.12,0.02,trial
+1.0 → 1.2,G11,9,0.023,0.002,5.0,1.0,13.0,7.0,9,0.49,0.28,independent_training
+1.0 → 1.2,G42,9,0.022,0.002,5.8,0.8,34.0,23.0,9,0.364,0.003,independent_training
+1.0 → 0.8,Fixed PI,3,0.0317,0.0006,17.0,0.0,81.0,22.0,3,0.098,0.002,trial
+1.0 → 0.8,G11,9,0.021,0.002,11.3,0.6,26.0,13.0,9,0.48,0.27,independent_training
+1.0 → 0.8,G42,9,0.0215,0.0007,11.4,0.5,27.0,10.0,9,0.4,0.04,independent_training
